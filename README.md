@@ -1,3 +1,9 @@
+> **Changes in this fork** (used by the [IHMC Humanoid Labeler](https://github.com/ihmcrobotics/ihmc-humanoid-labeler))
+> - `pip install -e .` needs no compiler and no installed torch. The compiled operators are optional: `GROUNDINGDINO_BUILD_OPS=1`.
+> - Without the compiled operators, the model runs on the GPU with their PyTorch version.
+> - `text_encoder_pretrained = False` in the config skips the BERT download, because the GroundingDINO checkpoints contain those weights.
+> - The packages for the demos and for evaluation are optional: `pip install -e ".[demo]"`.
+
 <div align="center">
   <img src="./.asset/grounding_dino_logo.png" width="30%">
 </div>

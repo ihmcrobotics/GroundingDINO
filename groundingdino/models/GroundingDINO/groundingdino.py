@@ -34,7 +34,6 @@ from groundingdino.util.misc import (
     nested_tensor_from_tensor_list,
 )
 from groundingdino.util.utils import get_phrases_from_posmap
-from groundingdino.util.visualizer import COCOVisualizer
 from groundingdino.util.vl_utils import create_positive_map_from_span
 
 from ..registry import MODULE_BUILD_FUNCS
@@ -72,6 +71,7 @@ class GroundingDINO(nn.Module):
         dn_label_noise_ratio=0.5,
         dn_labelbook_size=100,
         text_encoder_type="bert-base-uncased",
+        text_encoder_pretrained=True,
         sub_sentence_present=True,
         max_text_len=256,
     ):
@@ -105,7 +105,7 @@ class GroundingDINO(nn.Module):
 
         # bert
         self.tokenizer = get_tokenlizer.get_tokenlizer(text_encoder_type)
-        self.bert = get_tokenlizer.get_pretrained_language_model(text_encoder_type)
+        self.bert = get_tokenlizer.get_pretrained_language_model(text_encoder_type, text_encoder_pretrained)
         self.bert.pooler.dense.weight.requires_grad_(False)
         self.bert.pooler.dense.bias.requires_grad_(False)
         self.bert = BertModelWarper(bert_model=self.bert)
@@ -404,6 +404,7 @@ def build_groundingdino(args):
         dn_label_noise_ratio=args.dn_label_noise_ratio,
         dn_labelbook_size=dn_labelbook_size,
         text_encoder_type=args.text_encoder_type,
+        text_encoder_pretrained=getattr(args, "text_encoder_pretrained", True),
         sub_sentence_present=sub_sentence_present,
         max_text_len=args.max_text_len,
     )
